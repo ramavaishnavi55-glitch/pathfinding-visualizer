@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Interactive BFS vs DFS pathfinding visualizer">
+  <title>Pathfinding Visualizer — BFS vs DFS</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">ALGORITHM LAB · 21 × 35 GRID</p>
+        <h1>Pathfinding <span>Visualizer</span></h1>
+        <p class="subtitle">Compare level-wise BFS with depth-wise DFS and backtracking on the same maze.</p>
+      </div>
+      <div class="legend" aria-label="Grid legend">
+        <span><i class="dot start"></i>Start</span>
+        <span><i class="dot goal"></i>Goal</span>
+        <span><i class="dot wall"></i>Wall</span>
+        <span><i class="dot bfs"></i>BFS</span>
+        <span><i class="dot dfs"></i>DFS</span>
+        <span><i class="dot path"></i>Path</span>
+      </div>
+    </header>
+
+    <section class="workspace">
+      <aside class="control-panel glass">
+        <div class="panel-heading">
+          <span>Controls</span>
+          <span id="statusBadge" class="status-badge">Ready</span>
+        </div>
+
+        <div class="button-stack">
+          <button id="bfsBtn" class="btn bfs-btn"><span>Visualize BFS</span><kbd>B</kbd></button>
+          <button id="dfsBtn" class="btn dfs-btn"><span>Visualize DFS</span><kbd>D</kbd></button>
+          <button id="compareBtn" class="btn compare-btn"><span>Compare Both</span><kbd>C</kbd></button>
+        </div>
+
+        <div class="divider"></div>
+        <div class="control-grid">
+          <button id="mazeBtn" class="utility-btn">Random Maze</button>
+          <button id="clearWallsBtn" class="utility-btn">Clear Walls</button>
+          <button id="clearPathBtn" class="utility-btn">Clear Path</button>
+          <button id="resetBtn" class="utility-btn">Reset Board</button>
+        </div>
+
+        <div class="speed-control">
+          <div class="speed-label"><label for="speedSlider">Animation speed</label><strong id="speedLabel">Medium</strong></div>
+          <input id="speedSlider" type="range" min="0" max="3" value="1" step="1" aria-label="Animation speed">
+          <div class="speed-ticks"><span>Slow</span><span>Medium</span><span>Fast</span><span>Instant</span></div>
+        </div>
+
+        <div class="tip">
+          <span class="tip-icon">i</span>
+          <p><strong>Draw walls</strong> by dragging. Drag the green or red nodes to move them.</p>
+        </div>
+      </aside>
+
+      <section class="board-section glass">
+        <div class="board-toolbar">
+          <div><span class="live-dot"></span><strong id="boardStatus">Maze ready</strong></div>
+          <div class="board-size">21 × 35</div>
+        </div>
+        <div id="grid" class="grid" role="grid" aria-label="Pathfinding maze"></div>
+      </section>
+
+      <aside class="dashboard glass">
+        <div class="panel-heading"><span>Run comparison</span><span id="runCount">0 runs</span></div>
+        <div id="emptyComparison" class="empty-comparison">
+          <div class="pulse-rings"><div></div></div>
+          <strong>No runs yet</strong>
+          <p>Visualize an algorithm to see results.</p>
+        </div>
+        <div id="comparisonContent" class="comparison-content hidden">
+          <div id="resultCards" class="result-cards"></div>
+          <div class="chart-panel">
+            <div class="chart-title">Nodes visited</div>
+            <div id="visitedChart" class="bar-chart"></div>
+            <div class="chart-title">Path length</div>
+            <div id="pathChart" class="bar-chart"></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="learning">
+      <article class="learn-card bfs-card">
+        <div class="learn-icon">B</div>
+        <div>
+          <div class="learn-title"><h2>Breadth First Search</h2><span>BFS</span></div>
+          <p>A queue explores the grid level by level, so the first discovered goal is reached through the shortest unweighted path.</p>
+          <ul>
+            <li><strong>Data structure:</strong> Queue (FIFO)</li>
+            <li><strong>Pattern:</strong> Level-wise</li>
+            <li><strong>Use case:</strong> Nearest hospital / floor-by-floor search</li>
+            <li><strong>Best for:</strong> Shortest path</li>
+          </ul>
+          <div class="complexity">Time · <strong>O(V + E)</strong></div>
+        </div>
+      </article>
+      <article class="learn-card dfs-card">
+        <div class="learn-icon">D</div>
+        <div>
+          <div class="learn-title"><h2>Depth First Search</h2><span>DFS</span></div>
+          <p>A stack follows one branch as deeply as possible, then backtracks to the nearest unexplored branch.</p>
+          <ul>
+            <li><strong>Data structure:</strong> Stack / recursion</li>
+            <li><strong>Pattern:</strong> Depth-wise + backtracking</li>
+            <li><strong>Use case:</strong> Solving a maze / exploring folders</li>
+            <li><strong>Best for:</strong> Path existence</li>
+          </ul>
+          <div class="complexity">Time · <strong>O(V + E)</strong></div>
+        </div>
+      </article>
+    </section>
+
+    <footer class="interview-strip">
+      <strong>Interview difference:</strong> BFS guarantees the shortest path in an unweighted grid; DFS guarantees only a valid path, depending on exploration order.
+    </footer>
+  </main>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
