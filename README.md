@@ -47,12 +47,6 @@ DFS uses a stack (LIFO). It explores one branch as deeply as possible before bac
 
 **Complexity:** `O(V + E)`
 
-## Screenshots
-
-Add desktop and mobile screenshots here:
-
-![Desktop screenshot](screenshots/desktop.png)
-![Mobile screenshot](screenshots/mobile.png)
 
 ## Future Scope
 
